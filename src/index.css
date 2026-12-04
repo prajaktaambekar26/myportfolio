@@ -264,7 +264,32 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .langs span { font-size: .82rem; color: var(--muted); }
 
 /* contact */
-.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+.contact-info { min-width: 0; display: flex; flex-direction: column; gap: 22px; }
+.contact-info .socials { margin-top: 0; }
+.contact-info .contact-card { box-shadow: none; }
+.form-card {
+  display: flex; flex-direction: column; gap: 16px; min-width: 0;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 28px; box-shadow: var(--shadow);
+}
+.form-title { font-size: 1.35rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.field span { font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+.field input, .field textarea {
+  width: 100%; font: 500 1rem var(--f-body); color: var(--ink); background: var(--bg);
+  border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; transition: border-color .15s, box-shadow .15s;
+}
+.field textarea { resize: vertical; min-height: 130px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--muted); opacity: .7; }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.btn-send { justify-content: center; border: 0; cursor: pointer; font-family: var(--f-body); }
+.btn-send:disabled { opacity: .7; cursor: progress; transform: none; }
+.form-error { color: var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 10px; font-size: .92rem; }
+.form-done { align-items: flex-start; }
+.form-done p { color: var(--muted); }
+.done-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #2fb36b; color: #fff; }
 .contact .sec-head { margin-bottom: 18px; }
 .contact-text { color: var(--muted); font-size: 1.05rem; max-width: 46ch; }
 .socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
@@ -331,5 +356,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .stat { padding: 18px; }
   .skill-group { padding-right: 0; }
   .copy-field { flex-wrap: wrap; }
+  .form-row { grid-template-columns: 1fr; }
+  .form-card { padding: 20px; }
   .cf-tip { display: none; }
 }

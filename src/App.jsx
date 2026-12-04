@@ -99,6 +99,95 @@ function CopyField({ icon, label, value }) {
   );
 }
 
+function ContactForm() {
+  const empty = { name: "", email: "", subject: "", message: "" };
+  const [form, setForm] = useState(empty);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [error, setError] = useState("");
+  const keyReady = profile.web3formsKey && !profile.web3formsKey.startsWith("YOUR_");
+
+  const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
+
+  const submit = async (e) => {
+    e.preventDefault();
+    if (!keyReady) {
+      setStatus("error");
+      setError("The form isn't connected yet. Email me directly at " + profile.email + ".");
+      return;
+    }
+    setStatus("sending");
+    setError("");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: profile.web3formsKey,
+          subject: form.subject || "New message from your portfolio",
+          from_name: form.name,
+          name: form.name,
+          email: form.email,
+          message: form.message,
+          botcheck: "",
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setStatus("sent");
+        setForm(empty);
+      } else {
+        throw new Error(data.message || "Sending failed");
+      }
+    } catch (err) {
+      setStatus("error");
+      setError("Your message didn't send. Check your connection and try again, or email " + profile.email + ".");
+    }
+  };
+
+  if (status === "sent") {
+    return (
+      <div className="form-card form-done" role="status">
+        <span className="done-icon"><Icon d={icons.check} size={26} /></span>
+        <h3>Message sent</h3>
+        <p>Thanks for reaching out. I'll reply to your email soon.</p>
+        <button type="button" className="btn btn-ghost" onClick={() => setStatus("idle")}>Send another message</button>
+      </div>
+    );
+  }
+
+  return (
+    <form className="form-card" onSubmit={submit}>
+      <h3 className="form-title">Send me a message</h3>
+      <div className="form-row">
+        <label className="field" htmlFor="cf-name">
+          <span>Your name</span>
+          <input id="cf-name" type="text" required autoComplete="name" placeholder="Rahul Sharma"
+            value={form.name} onChange={update("name")} />
+        </label>
+        <label className="field" htmlFor="cf-email">
+          <span>Your email</span>
+          <input id="cf-email" type="email" required autoComplete="email" placeholder="you@company.com"
+            value={form.email} onChange={update("email")} />
+        </label>
+      </div>
+      <label className="field" htmlFor="cf-subject">
+        <span>Subject</span>
+        <input id="cf-subject" type="text" placeholder="Laravel developer role"
+          value={form.subject} onChange={update("subject")} />
+      </label>
+      <label className="field" htmlFor="cf-message">
+        <span>Message</span>
+        <textarea id="cf-message" required rows="5" placeholder="Tell me about the role or project…"
+          value={form.message} onChange={update("message")} />
+      </label>
+      {status === "error" && <p className="form-error" role="alert">{error}</p>}
+      <button type="submit" className="btn btn-primary btn-send" disabled={status === "sending"}>
+        {status === "sending" ? "Sending…" : "Send message"} <Icon d={icons.arrow} size={16} />
+      </button>
+    </form>
+  );
+}
+
 function CodeCard() {
   return (
     <div className="code-card" aria-label="Profile summary written as Laravel code">
@@ -170,7 +259,7 @@ export default function App() {
         <section className="hero" id="about">
           <div className="wrap hero-grid">
             <div className="hero-copy">
-              <p className="status"><span className="pulse" /> Software Developer at Valethi Technologies</p>
+              <p className="status"><span className="pulse" /> Currently at Valethi Technologies</p>
               <h1>
                 Prajakta<br />Ambekar<span className="h-dot">.</span>
               </h1>
@@ -323,11 +412,16 @@ export default function App() {
         {/* CONTACT */}
         <section className="section contact" id="contact">
           <div className="wrap contact-grid">
-            <div>
+            <div className="contact-info">
               <SectionHead route="contact" title="Let's build something solid." />
               <p className="contact-text">
-                Open to PHP and Laravel roles and backend projects. The quickest way to reach me is email.
+                Open to PHP and Laravel roles and backend projects. Send a message with the form and it comes straight to my inbox.
               </p>
+              <div className="contact-card">
+                <CopyField icon="mail" label="Email" value={profile.email} />
+                <CopyField icon="phone" label="Phone" value={profile.phone} />
+                <CopyField icon="pin" label="Location" value={profile.location} />
+              </div>
               <div className="socials">
                 <a className="btn btn-ghost" href={profile.linkedin} target="_blank" rel="noopener noreferrer">
                   <Icon d={icons.linkedin} size={16} /> LinkedIn
@@ -337,11 +431,7 @@ export default function App() {
                 </a>
               </div>
             </div>
-            <div className="contact-card">
-              <CopyField icon="mail" label="Email" value={profile.email} />
-              <CopyField icon="phone" label="Phone" value={profile.phone} />
-              <CopyField icon="pin" label="Location" value={profile.location} />
-            </div>
+            <ContactForm />
           </div>
         </section>
       </main>

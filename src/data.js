@@ -1,12 +1,15 @@
 export const profile = {
   name: "Prajakta Ambekar",
   fullName: "Prajakta Dhananjay Ambekar",
-  role: "PHP · Laravel · Backend Developer",
+  role: "Software Developer",
   location: "Nagpur, Maharashtra, India",
   email: "prajaktaambekar45@gmail.com",
   phone: "+91 9730613142",
   linkedin: "https://www.linkedin.com/in/prajakta-ambekar-php-laravel-4years",
   github: "https://github.com/prajaktaambekar26",
+  // Free key from https://web3forms.com (enter your email, the key arrives in your inbox).
+  // Messages from the contact form are emailed to that address.
+  web3formsKey: "YOUR_WEB3FORMS_ACCESS_KEY",
   summary:
     "Software developer with 6+ years of experience building scalable web applications with PHP, Laravel and CodeIgniter. I work across backend development, MVC architecture, database design, API integration and performance tuning. Right now I'm building ECP (Effectus Content Platform), a product content management platform.",
 };
