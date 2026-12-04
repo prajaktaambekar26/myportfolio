@@ -277,7 +277,6 @@ export default function App() {
             <div className="hero-visual">
               <div className="photo-frame">
                 <img src={photo} alt="Portrait of Prajakta Ambekar" width="440" height="440" />
-                <span className="photo-tag">php artisan serve</span>
               </div>
               <CodeCard />
             </div>
