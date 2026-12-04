@@ -157,7 +157,7 @@ function ContactForm() {
       <div className="form-row">
         <label className="field" htmlFor="cf-name">
           <span>Your name</span>
-          <input id="cf-name" type="text" required autoComplete="name" placeholder="Rahul Sharma"
+          <input id="cf-name" type="text" required autoComplete="name" placeholder="Your Name"
             value={form.name} onChange={update("name")} />
         </label>
         <label className="field" htmlFor="cf-email">
@@ -168,7 +168,7 @@ function ContactForm() {
       </div>
       <label className="field" htmlFor="cf-subject">
         <span>Subject</span>
-        <input id="cf-subject" type="text" placeholder="Laravel developer role"
+        <input id="cf-subject" type="text" placeholder="Software developer role"
           value={form.subject} onChange={update("subject")} />
       </label>
       <label className="field" htmlFor="cf-message">
