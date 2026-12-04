@@ -23,4 +23,4 @@ Messages people send from the form arrive in your Gmail (free plan: 250 messages
 
 ## Editing content
 All text (summary, skills, jobs, projects, education, contact) lives in `src/data.js`.
-Your photo is `src/assets/profile.jpg`. Colors for both themes are the variables at the top of `src/index.css`.
+Your photo is `src/assets/profile.jpeg`. Colors for both themes are the variables at the top of `src/index.css`.

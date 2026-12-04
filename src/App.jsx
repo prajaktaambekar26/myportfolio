@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import photo from "./assets/profile.jpg";
+import photo from "./assets/profile.jpeg";
 import {
   profile, stats, skills, experience, projects, education,
   certifications, softSkills, languages,
