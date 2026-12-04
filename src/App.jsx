@@ -55,13 +55,9 @@ function useTheme() {
 }
 
 /* ---------- pieces ---------- */
-function SectionHead({ route, title, intro }) {
+function SectionHead({title, intro }) {
   return (
     <header className="sec-head">
-      <p className="route">
-        <span className="r-class">Route</span>::<span className="r-fn">get</span>(
-        <span className="r-str">'/{route}'</span>)
-      </p>
       <h2>{title}</h2>
       {intro && <p className="sec-intro">{intro}</p>}
     </header>
